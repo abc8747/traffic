@@ -1,0 +1,4925 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Air traffic data processing with Python">
+      
+      
+      
+        <link rel="canonical" href="https://www.xoolive.org/traffic/user-guide/navigation/">
+      
+      
+        <link rel="prev" href="../airports/">
+      
+      
+        <link rel="next" href="../aircraft/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon/favicon.ico">
+      <meta name="generator" content="zensical-0.0.58">
+    
+    
+      
+        <title>Navigation data - traffic</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5da3a30f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.812a03bb.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/observable.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/traffic.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/vega.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#navigation-data" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="traffic" class="md-header__button md-logo" aria-label="traffic" data-md-component="logo">
+      
+  <img src="../../assets/logo/logo_small.png" alt="traffic">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            traffic
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Navigation data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/xoolive/traffic" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    xoolive/traffic
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="traffic" class="md-nav__button md-logo" aria-label="traffic" data-md-component="logo">
+      
+  <img src="../../assets/logo/logo_small.png" alt="traffic">
+
+    </a>
+    traffic
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/xoolive/traffic" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    xoolive/traffic
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Publications
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Tutorials
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flight and Traffic objects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory visualization
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Landing patterns
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/declarative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Declarative processing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gallery
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Gallery
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory patterns
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Trajectory patterns
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Calibration flights
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/savan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SAVAN flights
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/tour-de-france/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tour de France 2020
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/zero-gravity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero gravity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Air traffic density
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Air traffic density
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/heatmaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Traffic density
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/covid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  COVID 19
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/russian-ban/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Russian ban
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Planet Earth
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Planet Earth
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/geomagnetic-declination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Geomagnetic declination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/sun-elevation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sun elevation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  User Guide
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources of data
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Sources of data
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-trajectories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sample trajectories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../airports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Airport information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Navigation data
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Navigation data
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#navigation-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Navigation points
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#airways" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Airways
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#north-atlantic-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        North Atlantic Tracks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-of-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sources of data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources of data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eurocontrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EUROCONTROL
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#federal-aviation-administration-faa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Federal Aviation Administration (FAA)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#china" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        China
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-states-aiploader" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other states: aiploader
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#north-atlantic-tracks_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        North Atlantic Tracks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-the-configuration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In the configuration file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resolver-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resolver structure
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resolver structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resolution
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#airac-cycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AIRAC cycles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adding sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nasr-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NASR downloads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restricting-to-one-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restricting to one source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differences-between-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Differences between sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aircraft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Aircraft information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flight-plans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flight plans
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../airspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Airspace information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../opensky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OpenSky Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Loading your own data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data processing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Data processing
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory cleaning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory filtering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simplification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory simplification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory resampling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interpolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory interpolation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arithmetic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory arithmetic
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory iteration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory generation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Navigation and performance
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Navigation and performance
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flight-phases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flight phases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aligned/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Following the flight plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runway-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runway detection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../go-around/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Go-around
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../holding-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Holding patterns
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../taxiways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Following the taxiways
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../point-merge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Point merge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../top-of-climb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Top of climb
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../top-of-descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Top of descent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Closest point of approach
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atc-deconfliction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ATC deconfliction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gnss-interference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GNSS interference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../emissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Emissions estimation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory prediction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data visualization
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Data visualization
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plotting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plot trajectories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../airspace-occupancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Airspace occupancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trajectory clustering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Troubleshooting
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Common issues
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Reference
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Core
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Core
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.airspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.airspace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.cache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.distance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.distance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.flight
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.flightplan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.flightplan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.intervals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.iterator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.iterator
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.lazy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.lazy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.mixins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.mixins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.structure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.sv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.sv
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.time
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.core.traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.core.traffic
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Algorithms
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Algorithms
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.algorithms.filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.algorithms.filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.algorithms.ground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.algorithms.ground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.algorithms.metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.algorithms.metadata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.algorithms.navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.algorithms.navigation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.algorithms.performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.algorithms.performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.algorithms.prediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.algorithms.prediction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Data
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.airports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.airports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.navaid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.navaid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.fixes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.fixes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.airways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.airways
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.nat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.airspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.airspaces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.runways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.runways
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.basic.aircraft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.basic.aircraft
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.resolver
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/traffic.data.datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  traffic.data.datasets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#navigation-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Navigation points
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#airways" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Airways
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#north-atlantic-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        North Atlantic Tracks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-of-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sources of data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources of data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eurocontrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EUROCONTROL
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#federal-aviation-administration-faa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Federal Aviation Administration (FAA)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#china" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        China
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-states-aiploader" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other states: aiploader
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#north-atlantic-tracks_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        North Atlantic Tracks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-the-configuration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In the configuration file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resolver-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resolver structure
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resolver structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resolution
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#airac-cycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AIRAC cycles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adding sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nasr-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NASR downloads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restricting-to-one-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restricting to one source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differences-between-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Differences between sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../sample-trajectories/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Sources of data
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  <!-- Tags -->
+
+
+
+<!-- Actions -->
+
+  
+  
+
+
+<!--
+  Same as Material default, except we skip the fallback page title on homepage.
+-->
+
+
+<!-- Page content -->
+<h1 id="navigation-data">Navigation data<a class="headerlink" href="#navigation-data" title="Permanent link">&para;</a></h1>
+<p>Aircraft navigate with many datasets: airports and their runways, navigation
+points, airways and procedures. National authorities publish them in their
+Aeronautical Information Publications (AIP), in different formats, updated
+every AIRAC cycle (28 days). Building a consistent and up-to-date dataset is
+therefore difficult; <code>traffic</code> gathers open sources that are good enough for
+most uses, and can read the AIRAC files of EUROCONTROL and of the FAA.</p>
+<div class="admonition note">
+<p class="admonition-title">Background</p>
+<p>The <a href="https://mode-s.org/aviationbook/chapters/data_sources/aeronautical-information.html">aeronautical information</a>
+chapter of the aviation book explains how these data are published, and
+what <a href="https://mode-s.org/aviationbook/chapters/data_sources/aeronautical-information.html#airac-cycles">AIRAC cycles</a>
+are.</p>
+</div>
+<p>This page covers three families of data:</p>
+<ul>
+<li>airports, with their runways and their surface infrastructure (see
+  <a href="../airports/">airport information</a>);</li>
+<li>navigation points: radio navigation aids (VOR, DME, NDB) and fixes;</li>
+<li>airways and procedures (SID, STAR), which connect them.</li>
+</ul>
+<p>Airspaces have their own page (see <a href="../airspace/">airspace information</a>).</p>
+<h2 id="navigation-points">Navigation points<a class="headerlink" href="#navigation-points" title="Permanent link">&para;</a></h2>
+<p>Radio navigation aids (navaids) give an aircraft its bearing (VOR, NDB) or its
+distance (DME) to a station on the ground; see
+<a href="https://mode-s.org/aviationbook/chapters/background/conventional-radio-navigation.html">conventional radio navigation</a>.
+Fixes are named positions, with no radio signal. Both are used as waypoints
+(see <a href="https://mode-s.org/aviationbook/chapters/data_sources/aeronautical-information.html#points-and-navigation-aids">points and navigation aids</a>).</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">traffic.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">navaids</span>
+
+<span class="n">navaids</span><span class="p">[</span><span class="s2">"TOU"</span><span class="p">]</span>
+</code></pre></div>
+<!-- output -->
+
+<div class="highlight"><pre><span></span><code>Navaid('TOU', type='VOR-DME', latitude=43.68083333333333, longitude=1.3097222222222222, altitude=574.0, description='TOULOUSE', frequency='117.7MHz')
+</code></pre></div>
+<!-- /output -->
+
+<div class="highlight"><pre><span></span><code><span class="n">navaids</span><span class="p">[</span><span class="s2">"TOU"</span><span class="p">]</span><span class="o">.</span><span class="n">map_leaflet</span><span class="p">()</span>
+</code></pre></div>
+<!-- output -->
+<div class="leaflet-map" data-src="../../assets/maps/navigation-2.json"></div>
+<!-- /output -->
+
+<p>Identifiers are not unique in the world: <code>KLO</code> is a VOR-DME in Zurich
+(Kloten), and another one in the Philippines (Kalibo).</p>
+<div class="highlight"><pre><span></span><code><span class="n">navaids</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"KLO"</span><span class="p">)</span>
+</code></pre></div>
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>type</th>
+<th style="text-align: right;">latitude</th>
+<th style="text-align: right;">longitude</th>
+<th style="text-align: right;">altitude</th>
+<th style="text-align: right;">frequency</th>
+<th style="text-align: right;">magnetic_variation</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KLO</code></td>
+<td><code>VOR</code></td>
+<td style="text-align: right;">11.68355278</td>
+<td style="text-align: right;">122.38328056</td>
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">113.0</td>
+<td style="text-align: right;">-1.0</td>
+<td><code>KALIBO VOR-DME</code></td>
+</tr>
+<tr>
+<td><code>KLO</code></td>
+<td><code>VOR</code></td>
+<td style="text-align: right;">47.45713889</td>
+<td style="text-align: right;">8.54558333</td>
+<td style="text-align: right;">1410.0</td>
+<td style="text-align: right;">114.85</td>
+<td style="text-align: right;">2.0</td>
+<td><code>KLOTEN ZURICH VOR-DME</code></td>
+</tr>
+<tr>
+<td><code>KLO</code></td>
+<td><code>DME</code></td>
+<td style="text-align: right;">11.68355278</td>
+<td style="text-align: right;">122.38328056</td>
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">113.0</td>
+<td style="text-align: right;"></td>
+<td><code>KALIBO VOR-DME</code></td>
+</tr>
+<tr>
+<td><code>KLO</code></td>
+<td><code>DME</code></td>
+<td style="text-align: right;">47.45713889</td>
+<td style="text-align: right;">8.54558333</td>
+<td style="text-align: right;">1410.0</td>
+<td style="text-align: right;">114.85</td>
+<td style="text-align: right;"></td>
+<td><code>KLOTEN ZURICH VOR-DME</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<p>Without more information, the <code>resolver</code> picks one of them, Kloten here (in
+the data of EUROCONTROL, ranked first), and lists the others as
+alternatives:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">traffic.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolver</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">navaid</span><span class="o">=</span><span class="s2">"KLO"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s2">"description"</span><span class="p">]</span>
+<span class="go">'KLOTEN'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">alternatives</span><span class="p">)</span>
+<span class="go">6</span>
+</code></pre></div>
+<h2 id="airways">Airways<a class="headerlink" href="#airways" title="Permanent link">&para;</a></h2>
+<p>Airways are named routes between navigation points, which form the network of
+en-route navigation (see
+<a href="https://mode-s.org/aviationbook/chapters/data_sources/aeronautical-information.html#routes-and-route-segments">routes and route segments</a>
+and <a href="https://mode-s.org/aviationbook/chapters/background/airspace-structure.html#route-and-airway-structure">the structure of airways</a>).
+<code>L888</code> crosses western China, between Southeast Asia and Europe, over the
+Himalayas:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">traffic.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">airways</span>
+
+<span class="n">airways</span><span class="p">[</span><span class="s2">"L888"</span><span class="p">]</span>
+</code></pre></div>
+<!-- output -->
+<div class="notebook-output"><h4><b>Route L888</b></h4><div style="white-space: nowrap"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="300" viewBox="-838190.7117233184 -1105576.7685553897 1852549.012552082 2283502.3783898954" preserveAspectRatio="xMinYMin meet"><g transform="matrix(1,0,0,-1,0,72348.841279116)"><polyline fill="none" stroke="#66cc99" stroke-width="15223.34918926597" points="929784.1386661748,-1021002.606392801 920368.0897425212,-994735.7074787436 875540.0081833728,-869180.0288247431 859107.7125824743,-822667.6430762578 840131.1327494386,-768935.2049810245 836583.4460603026,-758780.7143964604 803874.8477396462,-664898.8881314402 791914.8553130626,-504170.89935203135 787706.2629127771,-447612.4528277135 768302.0409000835,-186842.9249978146 762898.4546098621,-114225.19033329713 753966.3119641445,5812.120037062993 656576.9498030446,66815.52551005507 600677.9599211379,103153.79468911937 418286.4374592482,223647.80748407633 206096.24815754074,367880.7890798853 120641.11936702087,428139.4127895747 -149754.0815474146,625830.2780872377 -190201.66043344047,656092.7797670361 -276215.6785515103,720155.1758063661 -501035.90621082776,897471.6370921587 -623449.4353731073,992947.9678325342 -753616.5495607298,1093351.447671917" opacity="0.8" /></g></svg></div></div>
+<!-- /output -->
+
+<div class="highlight"><pre><span></span><code><span class="n">airways</span><span class="p">[</span><span class="s2">"L888"</span><span class="p">]</span><span class="o">.</span><span class="n">map_leaflet</span><span class="p">()</span>
+</code></pre></div>
+<!-- output -->
+<div class="leaflet-map" data-src="../../assets/maps/navigation-5.json"></div>
+<!-- /output -->
+
+<p><code>UN869</code> runs from Tangier (<code>GALTO</code>) to <code>RUSIK</code>, off the Canary Islands:</p>
+<div class="highlight"><pre><span></span><code><span class="n">airways</span><span class="p">[</span><span class="s2">"UN869"</span><span class="p">]</span><span class="o">.</span><span class="n">map_leaflet</span><span class="p">()</span>
+</code></pre></div>
+<!-- output -->
+<div class="leaflet-map" data-src="../../assets/maps/navigation-6.json"></div>
+<!-- /output -->
+
+<h2 id="north-atlantic-tracks">North Atlantic Tracks<a class="headerlink" href="#north-atlantic-tracks" title="Permanent link">&para;</a></h2>
+<p>Over the North Atlantic, there is no radar coverage and no airway: every day,
+Shanwick (EGGX) publishes westbound tracks for the day, and Gander (CZQX)
+eastbound tracks for the night. The tracks are identified by a letter, and
+are valid for a few hours; flight plans refer to them by <code>NAT</code> followed by
+the letter (e.g. <code>NATD</code>).</p>
+<p><a href="../../reference/api/traffic.data.basic.nat/"><code>NATracks</code></a> fetches the
+tracks in force from the public FAA feed; <code>resolve()</code>
+places the named points with the navigation data. The feed only contains the
+messages in force: the tracks of the past must be stored as they are
+published.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">traffic.data.basic.nat</span><span class="w"> </span><span class="kn">import</span> <span class="n">NATracks</span>
+
+<span class="n">tracks</span> <span class="o">=</span> <span class="n">NATracks</span><span class="o">.</span><span class="n">fetch</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>  <span class="c1"># (1)!</span>
+</code></pre></div>
+<ol>
+<li><code>fetch()</code> returns the tracks in force when the page is read. This page
+    shows the tracks published on 16 December 2026, stored as JSON, and
+    loaded with
+    <code>NATracks.from_json("../assets/data/nat-2026-12-16.json")</code>.</li>
+</ol>
+<!-- run
+from traffic.data.basic.nat import NATracks
+
+tracks = NATracks.from_json("../assets/data/nat-2026-12-16.json").resolve()
+-->
+
+<div class="highlight"><pre><span></span><code><span class="n">tracks</span><span class="o">.</span><span class="n">data</span><span class="p">[[</span><span class="s2">"ident"</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">,</span> <span class="s2">"valid_from"</span><span class="p">,</span> <span class="s2">"valid_to"</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">,</span> <span class="s2">"levels"</span><span class="p">]]</span>
+</code></pre></div>
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>ident</th>
+<th>direction</th>
+<th>valid_from</th>
+<th>valid_to</th>
+<th>route</th>
+<th>levels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>V</code></td>
+<td><code>east</code></td>
+<td><code>2026-12-17 01:00:00+00:00</code></td>
+<td><code>2026-12-17 08:00:00+00:00</code></td>
+<td><code>NEEKO 54/50 55/40 55/30 55/20 RESNO NETKI</code></td>
+<td>340 350 360 370 380 390 400</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td><code>east</code></td>
+<td><code>2026-12-17 01:00:00+00:00</code></td>
+<td><code>2026-12-17 08:00:00+00:00</code></td>
+<td><code>RIKAL 53/50 54/40 54/30 54/20 DOGAL BEXET</code></td>
+<td>340 350 360 370 380 390 400</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td><code>east</code></td>
+<td><code>2026-12-17 01:00:00+00:00</code></td>
+<td><code>2026-12-17 08:00:00+00:00</code></td>
+<td><code>SAXAN 5230/50 5330/40 5330/30 5330/20 NEBIN OLGON</code></td>
+<td>340 350 360 370 380 390 400</td>
+</tr>
+<tr>
+<td><code>Y</code></td>
+<td><code>east</code></td>
+<td><code>2026-12-17 01:00:00+00:00</code></td>
+<td><code>2026-12-17 08:00:00+00:00</code></td>
+<td><code>TUDEP 52/50 53/40 53/30 53/20 MALOT GISTI</code></td>
+<td>340 350 360 370 380 390 400</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td><code>east</code></td>
+<td><code>2026-12-17 01:00:00+00:00</code></td>
+<td><code>2026-12-17 08:00:00+00:00</code></td>
+<td><code>ALLRY 51/50 52/40 52/30 52/20 LIMRI XETBO</code></td>
+<td>340 350 360 370 380 390 400</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td><code>west</code></td>
+<td><code>2026-12-16 11:30:00+00:00</code></td>
+<td><code>2026-12-16 19:00:00+00:00</code></td>
+<td><code>BALIX 61/20 63/30 64/40 63/50 MAXAR</code></td>
+<td>350 360 370 400</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td><code>west</code></td>
+<td><code>2026-12-16 11:30:00+00:00</code></td>
+<td><code>2026-12-16 19:00:00+00:00</code></td>
+<td><code>ERAKA 60/20 62/30 63/40 62/50 PIDSO</code></td>
+<td>350 360 370 400</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td><code>west</code></td>
+<td><code>2026-12-16 11:30:00+00:00</code></td>
+<td><code>2026-12-16 19:00:00+00:00</code></td>
+<td><code>GOMUP 59/20 61/30 62/40 61/50 SAVRY</code></td>
+<td>350 360 370 380 390 400</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td><code>west</code></td>
+<td><code>2026-12-16 11:30:00+00:00</code></td>
+<td><code>2026-12-16 19:00:00+00:00</code></td>
+<td><code>DINIM 50/20 47/30 44/40 42/50 42/60 DOVEY</code></td>
+<td>350 360 370 390 400</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td><code>west</code></td>
+<td><code>2026-12-16 11:30:00+00:00</code></td>
+<td><code>2026-12-16 19:00:00+00:00</code></td>
+<td><code>SOMAX 49/20 46/30 43/40 41/50 41/60 JOBOC</code></td>
+<td>350 360 370 390 400</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td><code>west</code></td>
+<td><code>2026-12-16 11:30:00+00:00</code></td>
+<td><code>2026-12-16 19:00:00+00:00</code></td>
+<td><code>BEDRA 48/20 45/30 42/40 40/50 40/60 SLATN</code></td>
+<td>350 360 370 390 400</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<p>Each track is a <a href="../../reference/api/traffic.core.structure/"><code>Route</code></a>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipyleaflet</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="o">-</span><span class="mi">35</span><span class="p">),</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">route</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">tracks</span><span class="p">,</span> <span class="n">tracks</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()):</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="s2">"#f58518"</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">direction</span> <span class="o">==</span> <span class="s2">"east"</span> <span class="k">else</span> <span class="s2">"#4c78a8"</span>
+    <span class="n">m</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">with_points</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">route</span> <span class="ow">in</span> <span class="n">tracks</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">route</span><span class="o">.</span><span class="n">navaids</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">point</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">isalpha</span><span class="p">():</span>  <span class="c1"># named points, not coordinates (54/40)</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">point</span><span class="p">)</span>
+<span class="n">m</span>
+</code></pre></div>
+<!-- style {"layers": [{"name": "eastbound (Gander)"}, {"name": "westbound (Shanwick)"}, {"name": "named points"}]} -->
+
+<!-- output -->
+<div class="leaflet-map" data-src="../../assets/maps/navigation-8.json"></div>
+<!-- /output -->
+
+<p>Flight plans refer to the tracks by their letter (e.g. <code>NATD</code>): see
+<a href="../flight-plans/">flight plans</a> to resolve such a route on the tracks of its
+date.</p>
+<h2 id="sources-of-data">Sources of data<a class="headerlink" href="#sources-of-data" title="Permanent link">&para;</a></h2>
+<p>By default, <code>traffic</code> uses open sources, independent of any AIRAC cycle and
+good enough for most uses: OurAirports for the airports, and the navigation
+data of X-Plane for the navaids, fixes and airways. They are not updated
+every cycle: when the data of a given date matter, add the AIRAC data of
+EUROCONTROL, of the FAA, or of the states, described below.</p>
+<div class="admonition note">
+<p class="admonition-title">AIXM</p>
+<p>The Aeronautical Information Exchange Model (AIXM) is the XML format in
+which aeronautical information services exchange their data: airports,
+runways, navaids, designated points, routes, procedures and airspaces,
+each with its period of validity. The data sets of EUROCONTROL and of
+China are published in AIXM 5.1, one data set per AIRAC cycle.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Airports</th>
+<th>Fix/Navaid</th>
+<th>Airways</th>
+<th>Airspaces</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ourairports</code></td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>open</td>
+</tr>
+<tr>
+<td><code>xplane</code></td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>open</td>
+</tr>
+<tr>
+<td><code>eurocontrol_aixm</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>limited</td>
+</tr>
+<tr>
+<td><code>eurocontrol_ddr</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>limited</td>
+</tr>
+<tr>
+<td><code>eaipchina_aixm</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>upon registration</td>
+</tr>
+<tr>
+<td><code>faa_nasr</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>open</td>
+</tr>
+<tr>
+<td><code>faa_arcgis</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>open</td>
+</tr>
+<tr>
+<td><code>aiploader</code></td>
+<td>depends</td>
+<td>depends</td>
+<td>depends</td>
+<td>depends</td>
+<td>depends</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eurocontrol">EUROCONTROL<a class="headerlink" href="#eurocontrol" title="Permanent link">&para;</a></h3>
+<p>EUROCONTROL distributes two data sets, one per AIRAC cycle, to the users
+it grants access to:</p>
+<ul>
+<li><code>eurocontrol_aixm</code> is the AIRAC data set in AIXM 5.1, one archive per
+  feature (<code>AirportHeliport</code>, <code>Navaid</code>, <code>DesignatedPoint</code>, <code>Route</code>,
+  <code>Airspace</code>, the procedures…): the aeronautical data as published, in
+  detail over Europe and its neighbours. Airports and navaids of the rest of
+  the world are included, with less precise coordinates.</li>
+<li><code>eurocontrol_ddr</code> is the environment data of the Demand Data Repository
+  (DDR2), in the text formats of the tools of the Network Manager: points
+  (<code>.nnpt</code>), routes (<code>.routes</code>), airports (<code>.arp</code>), airspaces and sectors
+  (<code>.are</code>, <code>.sls</code>), free route areas (<code>.frp</code>). These are the airspaces and
+  sectors as used for air traffic flow management; the archives of past
+  cycles are kept, which helps when studying past traffic.</li>
+</ul>
+<h3 id="federal-aviation-administration-faa">Federal Aviation Administration (FAA)<a class="headerlink" href="#federal-aviation-administration-faa" title="Permanent link">&para;</a></h3>
+<p>The FAA publishes the data of the United States in two forms:</p>
+<ul>
+<li><code>faa_nasr</code> is the National Airspace System Resources (NASR) subscription,
+  one archive per 28-day cycle, downloaded from the FAA for the cycle in
+  effect at a given date: airports, navaids, fixes, airways, preferred routes
+  and procedures (SID, STAR). The data of a past date can be read again.</li>
+<li><code>faa_arcgis</code> are the layers of the FAA open data portal (ArcGIS):
+  airports, navaids, designated points, airways and airspaces as GeoJSON,
+  for the current data only, cached and downloaded again when expired.</li>
+</ul>
+<h3 id="china">China<a class="headerlink" href="#china" title="Permanent link">&para;</a></h3>
+<p>The AIP data set of China, published by its civil aviation authority on
+<a href="https://www.eaipchina.cn/">eaipchina.cn</a> as <code>CN_AIP-DS_*.zip</code> archives (one
+per AIRAC cycle, for registered users), is read as <code>eaipchina_aixm</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Terms of use</p>
+<p>The AIP data set of China is distributed to registered users, and marked
+as a trial: it is not to be used for operations. Check its terms before
+publishing data derived from it.</p>
+</div>
+<h3 id="other-states-aiploader">Other states: aiploader<a class="headerlink" href="#other-states-aiploader" title="Permanent link">&para;</a></h3>
+<p>Elsewhere, the ATS routes are only published in the AIP of each state, as
+web pages (eAIP) or PDF documents.
+<a href="https://github.com/xoolive/aiploader">aiploader</a> downloads them and parses
+them, the pages of eAIPs and the tables of the PDF documents, into a common
+format: one archive per edition (<code>&lt;root&gt;/&lt;country&gt;/&lt;date&gt;.tar.zst</code>), with
+the points, airports, routes and procedures of the edition. Each country is
+a source of its own (<code>aiploader_japan</code>, <code>aiploader_korea</code>…), with the
+edition in effect at the date.</p>
+<p>See its <a href="https://github.com/xoolive/aiploader">documentation</a> for the
+states covered and the way to build the archives.</p>
+<h3 id="north-atlantic-tracks_1">North Atlantic Tracks<a class="headerlink" href="#north-atlantic-tracks_1" title="Permanent link">&para;</a></h3>
+<p>The North Atlantic Tracks are not an AIRAC source: they are published every
+day, valid for a few hours, and their points are placed with the sources
+above (see <a href="#north-atlantic-tracks">North Atlantic Tracks</a>).</p>
+<h3 id="in-the-configuration-file">In the configuration file<a class="headerlink" href="#in-the-configuration-file" title="Permanent link">&para;</a></h3>
+<p>The AIRAC data of each provider can be listed in the configuration file
+(<code>traffic.conf</code>), one section per provider: the folder of all the cycles
+(<code>root</code>), where the cycle of each file or folder is read in its name
+(<code>AIRAC_2612</code>, <code>AIRAC 2111</code>, <code>_AIRAC2612_</code>), and/or the path of a cycle on
+its own line (<code>2612 = ...</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">[airac.eurocontrol.aixm]</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/eurocontrol_aixm/</span>
+<span class="c1"># 2612 = ~/Documents/data/airac/eurocontrol_aixm/AIRAC_2612</span>
+
+<span class="k">[airac.eurocontrol.ddr]</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/eurocontrol_ddr/</span>
+
+<span class="k">[airac.eaipchina]</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/eaipchina/</span>
+
+<span class="k">[airac.faa.nasr]</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/faa_nasr/</span>
+
+<span class="k">[airac.aiploader]</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/aiploader/</span>
+</code></pre></div>
+<p>All the data found in the configuration file are added to the
+<a href="#resolver-structure">resolver</a> at its first use, every cycle of every
+source; the data of a cycle are only read when a query needs them. Other
+data can then be <a href="#adding-sources">added by hand</a>.</p>
+<h2 id="resolver-structure">Resolver structure<a class="headerlink" href="#resolver-structure" title="Permanent link">&para;</a></h2>
+<p>The <code>resolver</code> gathers the sources: the open sources (<code>ourairports</code>,
+<code>xplane</code>…), and the AIRAC data of the configuration file, with all their
+cycles. <code>sources_frame()</code> lists them, with their AIRAC cycle and the first
+day of their data (<code>effective</code>); here, those of EUROCONTROL (AIXM), of the
+FAA, and of aiploader for Japan, Korea and Singapore:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">traffic.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolver</span>
+
+<span class="n">resolver</span><span class="o">.</span><span class="n">sources_frame</span><span class="p">()</span>  <span class="c1"># (1)!</span>
+</code></pre></div>
+<ol>
+<li>The page shows the cycles 2606 and 2612 of EUROCONTROL (AIXM), the
+    NASR of the FAA, and aiploader for Japan, Korea and Singapore:
+    <code>resolver.sources_frame().query("(label == 'eurocontrol_aixm' and airac in ['2606', '2612']) or label in ['faa_nasr', 'aiploader_japan', 'aiploader_korea', 'aiploader_singapore']")[["family", "label", "airac", "effective"]]</code></li>
+</ol>
+<!-- run with output
+from traffic.data import resolver
+
+resolver.sources_frame().query(
+    "(label == 'eurocontrol_aixm' and airac in ['2606', '2612']) "
+    "or label in ['faa_nasr', 'aiploader_japan', 'aiploader_korea', "
+    "'aiploader_singapore']"
+)[["family", "label", "airac", "effective"]]
+-->
+
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>label</th>
+<th>airac</th>
+<th>effective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eurocontrol</code></td>
+<td><code>eurocontrol_aixm</code></td>
+<td><code>2606</code></td>
+<td><code>2026-06-11</code></td>
+</tr>
+<tr>
+<td><code>eurocontrol</code></td>
+<td><code>eurocontrol_aixm</code></td>
+<td><code>2612</code></td>
+<td><code>2026-11-26</code></td>
+</tr>
+<tr>
+<td><code>faa</code></td>
+<td><code>faa_nasr</code></td>
+<td><code>2608</code></td>
+<td><code>2026-08-06</code></td>
+</tr>
+<tr>
+<td><code>faa</code></td>
+<td><code>faa_nasr</code></td>
+<td><code>2612</code></td>
+<td><code>2026-11-26</code></td>
+</tr>
+<tr>
+<td><code>aiploader</code></td>
+<td><code>aiploader_japan</code></td>
+<td><code>2612</code></td>
+<td><code>2026-11-26</code></td>
+</tr>
+<tr>
+<td><code>aiploader</code></td>
+<td><code>aiploader_japan</code></td>
+<td><code>2613</code></td>
+<td><code>2026-12-24</code></td>
+</tr>
+<tr>
+<td><code>aiploader</code></td>
+<td><code>aiploader_korea</code></td>
+<td></td>
+<td><code>2026-12-10</code></td>
+</tr>
+<tr>
+<td><code>aiploader</code></td>
+<td><code>aiploader_singapore</code></td>
+<td></td>
+<td><code>2026-12-10</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<p>For a code, the resolver returns the candidate of each source, the best one
+first: the sources are ranked by confidence, from 0.95 for the AIXM data
+sets of EUROCONTROL and of China to 0.65 for X-Plane. <code>to_frame()</code> lists
+the candidates, with the columns filled by at least one of them:</p>
+<div class="highlight"><pre><span></span><code><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">fix</span><span class="o">=</span><span class="s2">"NARAK"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+</code></pre></div>
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>airac</th>
+<th style="text-align: right;">confidence</th>
+<th>name</th>
+<th style="text-align: right;">latitude</th>
+<th style="text-align: right;">longitude</th>
+<th>identifier</th>
+<th>point_type</th>
+<th>type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eurocontrol_aixm</code></td>
+<td><code>2612</code></td>
+<td style="text-align: right;">0.95</td>
+<td></td>
+<td style="text-align: right;">44.29527777777778</td>
+<td style="text-align: right;">1.748888888888889</td>
+<td><code>NARAK</code></td>
+<td><code>ICAO</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>xplane</code></td>
+<td></td>
+<td style="text-align: right;">0.65</td>
+<td><code>NARAK</code></td>
+<td style="text-align: right;">44.29527778</td>
+<td style="text-align: right;">1.74888889</td>
+<td></td>
+<td></td>
+<td><code>FIX</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<p>With a reference position (<code>reference=(latitude, longitude)</code>), the
+candidates close to it come first, as there are fixes of the same name in
+different parts of the world.</p>
+<h3 id="resolution">Resolution<a class="headerlink" href="#resolution" title="Permanent link">&para;</a></h3>
+<p>The result of <code>resolve()</code> holds the best candidate (<code>selected</code>), and the
+other ones (<code>alternatives</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">fix</span><span class="o">=</span><span class="s2">"NARAK"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">source</span>
+<span class="go">'eurocontrol_aixm'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">payload</span>
+<span class="go">{'name': None, 'latitude': 44.29527777777778, 'longitude': 1.748888888888889, 'identifier': 'NARAK', 'point_type': 'ICAO', 'description': None, 'region': None}</span>
+</code></pre></div>
+<p>In practice, the bracket operators of the collections of <code>traffic.data</code>
+resolve a code in the same way, and build an object from the best
+candidate: a <code>Navaid</code> for <code>navaids</code> and <code>fixes</code>, an <code>Airport</code> for
+<code>airports</code>, a <code>Route</code> for <code>airways</code>, an <code>Airspace</code> for <code>airspaces</code>. The
+fields missing in the best candidate are completed with those of the other
+sources at the same place: the navaids of EUROCONTROL have no frequency,
+which X-Plane has.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">traffic.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">airports</span><span class="p">,</span> <span class="n">airways</span><span class="p">,</span> <span class="n">fixes</span><span class="p">,</span> <span class="n">navaids</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fixes</span><span class="p">[</span><span class="s2">"NARAK"</span><span class="p">]</span>
+<span class="go">Navaid('NARAK', type='FIX', latitude=44.29527777777778, longitude=1.748888888888889)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">navaids</span><span class="p">[</span><span class="s2">"TOU"</span><span class="p">]</span>
+<span class="go">Navaid('TOU', type='VOR-DME', latitude=43.68083333333333, longitude=1.3097222222222222, altitude=574.0, description='TOULOUSE', frequency='117.7MHz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">airports</span><span class="p">[</span><span class="s2">"LFBO"</span><span class="p">]</span>
+<span class="go">Airport(icao='LFBO', iata='TLS', name='Toulouse Blagnac Airport', country='France', latitude=43.635, longitude=1.3677777777777778, altitude=490)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">airways</span><span class="p">[</span><span class="s2">"UN869"</span><span class="p">]</span>
+<span class="go">Route('UN869', navaids=['GALTO', 'RBT', 'SLK', 'PELAX', 'MABAP', 'ADM', 'RUSIK'])</span>
+</code></pre></div>
+<h3 id="airac-cycles">AIRAC cycles<a class="headerlink" href="#airac-cycles" title="Permanent link">&para;</a></h3>
+<p>For each source, a query uses the cycle in effect at its date (<code>when=</code>),
+or the most recent cycle without a date. The VOR of Agen (<code>AGN</code>) was
+decommissioned between the cycles 2202 and 2404 of EUROCONTROL: only its
+DME remains.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">navaid</span><span class="o">=</span><span class="s2">"AGN"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2022-03-01"</span><span class="p">)</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s2">"point_type"</span><span class="p">]</span>
+<span class="go">'VOR_DME'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">navaid</span><span class="o">=</span><span class="s2">"AGN"</span><span class="p">)</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s2">"point_type"</span><span class="p">]</span>
+<span class="go">'DME'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">navaids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"AGN"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2022-03-01"</span><span class="p">)</span>
+<span class="go">Navaid('AGN', type='VOR-DME', latitude=43.88805555555555, longitude=0.8727777777777778, altitude=896.0, description='AGEN', frequency='114.8MHz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">navaids</span><span class="p">[</span><span class="s2">"AGN"</span><span class="p">]</span>
+<span class="go">Navaid('AGN', type='DME', latitude=43.88805555555555, longitude=0.8727777777777778, altitude=896.0, description='AGEN', frequency='114.8MHz')</span>
+</code></pre></div>
+<p>The symbol of the navaid changes with the date:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="s2">"2022-03-01 (AIRAC 2202)"</span><span class="p">:</span> <span class="n">navaids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"AGN"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2022-03-01"</span><span class="p">),</span>
+    <span class="s2">"2024-05-01 (AIRAC 2404)"</span><span class="p">:</span> <span class="n">navaids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"AGN"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2024-05-01"</span><span class="p">),</span>
+<span class="p">}</span>
+</code></pre></div>
+<!-- style {"exclusive": true} -->
+
+<!-- output -->
+<div class="leaflet-map" data-src="../../assets/maps/navigation-11.json"></div>
+<!-- /output -->
+
+<p>Flight plans are resolved in the same way, on the cycle in effect at the
+date of the flight (see <a href="../flight-plans/">flight plans</a>).</p>
+<h3 id="adding-sources">Adding sources<a class="headerlink" href="#adding-sources" title="Permanent link">&para;</a></h3>
+<p>Each method of the resolver adds a source: <code>eurocontrol()</code>, <code>faa()</code>,
+<code>eaipchina()</code>, <code>aiploader()</code>. With a folder, all the cycles in the folder
+are added, or with <code>when=</code>, the cycle in effect at that date only:</p>
+<div class="highlight"><pre><span></span><code><span class="n">resolver</span><span class="o">.</span><span class="n">eurocontrol</span><span class="p">(</span><span class="n">aixm</span><span class="o">=</span><span class="s2">"~/Documents/data/airac/eurocontrol_aixm"</span><span class="p">)</span>
+<span class="n">resolver</span><span class="o">.</span><span class="n">eurocontrol</span><span class="p">(</span>
+    <span class="n">aixm</span><span class="o">=</span><span class="s2">"~/Documents/data/airac/eurocontrol_aixm"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2026-07-01"</span>
+<span class="p">)</span>
+<span class="n">resolver</span><span class="o">.</span><span class="n">aiploader</span><span class="p">(</span><span class="s2">"~/Documents/data/airac/aiploader"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2026-12-19"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>resolver.from_config()</code> adds the data of the configuration file again,
+after a change of the file.</p>
+<h3 id="nasr-downloads">NASR downloads<a class="headerlink" href="#nasr-downloads" title="Permanent link">&para;</a></h3>
+<p><code>faa(nasr=...)</code> adds all the NASR subscription files of the folder; with
+<code>when=</code>, the file of the cycle in effect at that date, downloaded if it is
+missing. The current cycle is downloaded into an empty folder. With
+<code>nasr_policy="latest_cached_only"</code>, nothing is downloaded:</p>
+<div class="highlight"><pre><span></span><code><span class="n">resolver</span><span class="o">.</span><span class="n">faa</span><span class="p">(</span><span class="n">nasr</span><span class="o">=</span><span class="s2">"~/Documents/data/airac/faa_nasr"</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="s2">"2026-02-19"</span><span class="p">)</span>
+<span class="n">resolver</span><span class="o">.</span><span class="n">faa</span><span class="p">(</span>
+    <span class="n">nasr</span><span class="o">=</span><span class="s2">"~/Documents/data/airac/faa_nasr"</span><span class="p">,</span>
+    <span class="n">when</span><span class="o">=</span><span class="s2">"2026-02-19"</span><span class="p">,</span>
+    <span class="n">nasr_policy</span><span class="o">=</span><span class="s2">"latest_cached_only"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="restricting-to-one-source">Restricting to one source<a class="headerlink" href="#restricting-to-one-source" title="Permanent link">&para;</a></h3>
+<p><code>source=</code> restricts the resolution to one source:</p>
+<div class="highlight"><pre><span></span><code><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">airport</span><span class="o">=</span><span class="s2">"KLAX"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"faa_nasr"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+</code></pre></div>
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>airac</th>
+<th style="text-align: right;">confidence</th>
+<th>name</th>
+<th>icao</th>
+<th style="text-align: right;">latitude</th>
+<th style="text-align: right;">longitude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>faa_nasr</code></td>
+<td><code>2612</code></td>
+<td style="text-align: right;">0.85</td>
+<td><code>LOS ANGELES INTL</code></td>
+<td><code>KLAX</code></td>
+<td style="text-align: right;">33.94249638</td>
+<td style="text-align: right;">-118.40804861</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<p>The collections of <code>traffic.data</code> do the same with <code>source()</code>, or the
+<code>source=</code> argument of <code>get()</code>; the candidate of this source is then
+returned as it is:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">airports</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"LFBO"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"eurocontrol_aixm"</span><span class="p">)</span>
+<span class="go">Airport(icao='LFBO', iata='TLS', name='TOULOUSE', latitude=43.635, longitude=1.3677777777777778)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">airports</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="s2">"faa_nasr"</span><span class="p">)[</span><span class="s2">"KLAX"</span><span class="p">]</span>
+<span class="go">Airport(icao='KLAX', name='LOS ANGELES INTL', latitude=33.94249638, longitude=-118.40804861)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">navaids</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="s2">"faa_nasr"</span><span class="p">)[</span><span class="s2">"BAF"</span><span class="p">]</span>
+<span class="go">Navaid('BAF', type='VORTAC', latitude=42.16195908, longitude=-72.7161995, altitude=0.0, description='BARNES WESTFIELD/SPRINGFIELD VORTAC', frequency='113.0MHz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">navaids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"BAF"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"xplane"</span><span class="p">)</span>
+<span class="go">Navaid('BAF', type='VOR', latitude=42.16195833, longitude=-72.7162, altitude=267.0, description='BARNES WESTFIELD/SPRINGFIELD VORTAC', frequency='113.0MHz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">airways</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="s2">"faa_nasr"</span><span class="p">)[</span><span class="s2">"Q448"</span><span class="p">]</span>
+<span class="go">Route('Q448', navaids=['PTW', 'LANNA', 'DBABE', 'BASYE', 'TRIBS', 'BIGGO', 'BAF'])</span>
+</code></pre></div>
+<h2 id="differences-between-sources">Differences between sources<a class="headerlink" href="#differences-between-sources" title="Permanent link">&para;</a></h2>
+<p>The sources may give different candidates for the same code. The VORTAC
+<code>BAF</code> (Barnes, Massachusetts) is in the data of EUROCONTROL (AIXM and DDR),
+of the FAA and of X-Plane (twice):</p>
+<div class="highlight"><pre><span></span><code><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">navaid</span><span class="o">=</span><span class="s2">"BAF"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()[</span>
+    <span class="p">[</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">]</span>
+<span class="p">]</span>
+</code></pre></div>
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th style="text-align: right;">confidence</th>
+<th style="text-align: right;">latitude</th>
+<th style="text-align: right;">longitude</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eurocontrol_aixm</code></td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">42.161944444444444</td>
+<td style="text-align: right;">-72.7161111111111</td>
+<td><code>BARNES</code></td>
+</tr>
+<tr>
+<td><code>eurocontrol_ddr</code></td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">42.1619444444444</td>
+<td style="text-align: right;">-72.7161111111111</td>
+<td><code>BARNES</code></td>
+</tr>
+<tr>
+<td><code>faa_nasr</code></td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">42.16195908</td>
+<td style="text-align: right;">-72.7161995</td>
+<td><code>BARNES WESTFIELD/SPRINGFIELD VORTAC</code></td>
+</tr>
+<tr>
+<td><code>xplane</code></td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">42.16195833</td>
+<td style="text-align: right;">-72.7162</td>
+<td><code>BARNES WESTFIELD/SPRINGFIELD VORTAC</code></td>
+</tr>
+<tr>
+<td><code>xplane</code></td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">42.16195833</td>
+<td style="text-align: right;">-72.7162</td>
+<td><code>BARNES WESTFIELD/SPRINGFIELD VORTAC</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<div class="admonition note">
+<p class="admonition-title">Navaids in X-Plane</p>
+<p>The navigation data of X-Plane list each component of a station as a
+record of its own: a VOR-DME or a VORTAC is a VOR (with its magnetic
+variation), and a DME at the same place, with the same frequency. For a
+VORTAC, the DME is the distance part of the TACAN.</p>
+</div>
+<p>The airway <code>UN869</code> of X-Plane still runs from Fuerteventura (<code>FTV</code>) to Cheb
+(<code>OKG</code>). In the DDR data of November 2021 (AIRAC 2111), it ran from
+Fuerteventura to <code>NINTU</code>, near Geneva; in the AIRAC cycle 2612 of
+EUROCONTROL, only its points in Morocco remain, from Tangier to the Canary
+Islands:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">airway</span><span class="o">=</span><span class="s2">"UN869"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">selected</span><span class="p">,</span> <span class="o">*</span><span class="n">result</span><span class="o">.</span><span class="n">alternatives</span><span class="p">):</span>
+    <span class="n">codes</span> <span class="o">=</span> <span class="p">[</span><span class="n">point</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s2">"points"</span><span class="p">]]</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">source</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># eurocontrol, xplane</span>
+    <span class="n">cycle</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">", AIRAC </span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">airac</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">airac</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">source</span><span class="si">}{</span><span class="n">cycle</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">codes</span><span class="p">)</span><span class="si">}</span><span class="s2"> points)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">codes</span><span class="p">),</span> <span class="mi">76</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<!-- output -->
+
+<div class="highlight"><pre><span></span><code>eurocontrol, AIRAC 2612 (7 points)
+GALTO RBT SLK PELAX MABAP ADM RUSIK
+
+eurocontrol, AIRAC 2111 (35 points)
+NINTU MEBAK REPSI TITVA LERGA MOKDI MINSO ROMAK NASEP NARAK AGN MAQAB TIVLI
+XOMBO ELSAP *ZAR EXEMU PISUS EDIMU ADUXO NUSGO OBIBO NASOS ANZAN BLN MGA
+PIMOS GALTO *RBT1 SLK PELAX MABAP ADM RUSIK FTV
+
+xplane (52 points)
+FTV RUSIK ADM MABAP PELAX SLK RBT GALTO PIMOS MGA BLN ANZAN NASOS ADUXO
+EDIMU PISUS EXEMU ZAR ELSAP XOMBO TIVLI AGN NARAK NASEP ROMAK MINSO MOKDI
+LERGA TITVA REPSI MEBAK NINTU MILPA GVA10 VEROX NEMOS BENOT LUTIX OLBEN
+RINLI NATOR TEDGO GUPIN DKB ODEGU AMOSA KEGOS ANELA KEPOM NOGRA RONIG OKG
+</code></pre></div>
+<!-- /output -->
+
+<p>Outside Europe, the coordinates of airports in the data of EUROCONTROL are
+rounded:</p>
+<div class="highlight"><pre><span></span><code><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">airport</span><span class="o">=</span><span class="s2">"KLAX"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()[</span>
+    <span class="p">[</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">]</span>
+<span class="p">]</span>
+</code></pre></div>
+<!-- output -->
+<div class="dataframe">
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th style="text-align: right;">confidence</th>
+<th>name</th>
+<th style="text-align: right;">latitude</th>
+<th style="text-align: right;">longitude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eurocontrol_aixm</code></td>
+<td style="text-align: right;">0.95</td>
+<td><code>LOS ANGELES</code></td>
+<td style="text-align: right;">33.95</td>
+<td style="text-align: right;">-118.4</td>
+</tr>
+<tr>
+<td><code>eurocontrol_ddr</code></td>
+<td style="text-align: right;">0.9</td>
+<td></td>
+<td style="text-align: right;">33.95</td>
+<td style="text-align: right;">-118.4</td>
+</tr>
+<tr>
+<td><code>faa_nasr</code></td>
+<td style="text-align: right;">0.85</td>
+<td><code>LOS ANGELES INTL</code></td>
+<td style="text-align: right;">33.94249638</td>
+<td style="text-align: right;">-118.40804861</td>
+</tr>
+<tr>
+<td><code>flightradar24</code></td>
+<td style="text-align: right;">0.8</td>
+<td><code>Los Angeles International Airport</code></td>
+<td style="text-align: right;">33.94252</td>
+<td style="text-align: right;">-118.406998</td>
+</tr>
+<tr>
+<td><code>ourairports</code></td>
+<td style="text-align: right;">0.7</td>
+<td><code>Los Angeles International Airport</code></td>
+<td style="text-align: right;">33.942501</td>
+<td style="text-align: right;">-118.407997</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /output -->
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This resolver interface is currently in active development and the provider
+adapters are being migrated progressively.</p>
+</div>
+<!--
+The outputs of the code blocks are generated by
+docs-new/tools/generate_page_outputs.py:
+
+    uv run --no-sync docs-new/tools/generate_page_outputs.py user-guide/navigation.md
+-->
+
+<!-- Source file information -->
+
+
+
+
+
+
+
+
+
+<!-- Was this page helpful? -->
+
+
+
+
+<!-- Comment system -->
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.sections","navigation.path","navigation.top","content.code.edit","content.code.view","content.code.copy","content.code.annotate","content.footnote.tooltips","content.tooltips","search.suggest"],"search":"../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6970bfe9.min.js"></script>
+      
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+      
+        <script src="../../assets/javascripts/vega-charts.js"></script>
+      
+        <script src="../../assets/javascripts/leaflet-maps.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
